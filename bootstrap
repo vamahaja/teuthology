@@ -22,6 +22,7 @@ Linux)
         install_pkg="sudo apt-get -q install -y"
         export DEBIAN_FRONTEND=noninteractive
         ;;
+<<<<<<< HEAD
     RedHatEnterpriseWorkstation|RedHatEnterpriseServer|RedHatEnterprise|CentOS|CentOSStream|AlmaLinux|RockyLinux|Fedora|FedoraLinux)
         # Use the newest version we find
         if [ -z "$PYTHON" ]; then
@@ -37,6 +38,21 @@ Linux)
         has_pkg="rpm -q --whatprovides"
         install_pkg="sudo dnf install -y"
         deps=(libev-devel libffi-devel libvirt-devel "$PYTHON-devel" pipx)
+=======
+    RedHatEnterpriseWorkstation|RedHatEnterpriseServer|RedHatEnterprise|CentOS)
+        deps=(python39-pip python39-devel mariadb-devel libev-devel libvirt-devel libffi-devel)
+        ;;
+    CentOSStream)
+        PYTHON=python3.12
+        deps=($PYTHON-pip $PYTHON-devel)
+        ;;
+    AlmaLinux|RockyLinux)
+        PYTHON=python3.12
+        deps=($PYTHON-pip $PYTHON-devel libev-devel libvirt-devel libffi-devel)
+        ;;
+    Fedora|FedoraLinux)
+        deps=($PYTHON-devel libev-devel libvirt-devel libffi-devel)
+>>>>>>> b59fa7c4 (Tuethology Test Runner)
         ;;
     "openSUSE project"|"SUSE LINUX"|"openSUSE"|"openSUSELeap"|"openSUSETumbleweed")
         PYTHON=${PYTHON:-"python3"}
