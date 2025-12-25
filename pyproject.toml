@@ -117,6 +117,7 @@ teuthology-wait = "scripts.wait:main"
 teuthology-exporter = "scripts.exporter:main"
 teuthology-node-cleanup = "scripts.node_cleanup:main"
 teuthology-supervisor = "scripts.supervisor:main"
+teuthology-runner = "scripts.runner:main"
 
 
 [build-system]

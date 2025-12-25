@@ -108,8 +108,10 @@ def expand_short_repo_name(name, orig):
     # otherwise, assume a full URL
     return name
 
-def main(args):
+def main(args, queue_backend=None):
     conf = process_args(args)
+    if queue_backend is not None:
+        conf.queue_backend = queue_backend
     if conf.verbose:
         teuthology.log.setLevel(logging.DEBUG)
 

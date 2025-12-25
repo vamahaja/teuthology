@@ -59,16 +59,19 @@ def main(args):
 def queue_job(job_config, backend, num=1, report_status=True,
               connection=None):
     """
-    Queue a job using the given backend: 'beanstalk', or '@path' to append
-    the job config to a file.
+    Queue a job using the given backend: 'beanstalk', '@path' to append
+    the job config to a file, or a callable ``backend(job_config, num=...,
+    report_status=...)``.
     """
-    if backend == 'beanstalk':
+    if callable(backend):
+        backend(job_config, num=num, report_status=report_status)
+    elif backend == 'beanstalk':
         schedule_job(job_config, num, report_status, connection=connection)
-    elif backend.startswith('@'):
+    elif isinstance(backend, str) and backend.startswith('@'):
         dump_job_to_file(backend.lstrip('@'), job_config, num)
     else:
         raise ValueError("Provided schedule backend '%s' is not supported. "
-                         "Try 'beanstalk' or '@path-to-a-file" % backend)
+                         "Try 'beanstalk', '@path-to-a-file', or a callable" % backend)
 
 
 def build_config(conf_dict, name, description, owner, worker, priority,

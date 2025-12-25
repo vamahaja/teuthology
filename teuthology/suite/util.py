@@ -255,10 +255,18 @@ def package_version_for_hash(hash, flavor='default', distro='rhel',
 def get_arch(machine_type):
     """
     Based on a given machine_type, return its architecture by querying the lock
-    server.
+    server, or falling back to distro defaults when no lock_server is configured.
 
     :returns: A string or None
     """
+    if not config.lock_server:
+        arch = get_distro_defaults(None, machine_type)[0]
+        log.debug(
+            "No lock_server configured; using default arch '%s' for %s",
+            arch,
+            machine_type,
+        )
+        return arch
     result = teuthology.lock.query.list_locks(machine_type=machine_type, count=1, tries=1)
     if not result:
         log.warning("No machines found with machine_type %s!", machine_type)
